@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  subtracker:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend/data:/app/data
+    environment:
+      - JWT_SECRET=your-secret-key-change-this-in-production
+    restart: unless-stopped
